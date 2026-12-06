@@ -6,7 +6,7 @@
 
 The task: predict 12-month spend (`clv_365d`) for 21,512 customers, scored by RMSLE. About 14% of customers spend nothing, and they cause more than half of the error. Some are easy to spot (customers with two or more support tickets had no spend 99.4% of the time). The hard group is customers who went quiet.
 
-The main model sees each customer once: features on August 31 and one 12-month outcome. Customers behave more like a flipbook. Among customers with at least four months of history, 74.1% bought in some months and not in others; only 21.7% bought every month.
+The main model sees each customer once: features on August 31 and one 12-month outcome. Customers behave more like a flipbook. Among customers with at least four months of history, 74.1% bought in some months and not in others, 21.7% bought every month, and 4.2% never bought.
 
 With about ten months of data, I built five month-end snapshots (52,941 rows). Each snapshot uses only information up to that date and asks: will this customer buy next month? The predicted probability became one new feature in the main model.
 
@@ -27,8 +27,8 @@ Why it could help: the main model might learn how behavior changes over time, no
 
 Rule set before running: the feature is kept only if it cuts CV error by more than 0.003 in at least 4 of 5 folds.
 
-- The monthly model predicted next-month buying well: AUC 0.87 (5-fold by customer), against 0.70 for days since last purchase.
-- In the main model, validation moved from 1.5637 to 1.5651, and the 5-fold CV change was -0.0020, short of the bar.
+- The monthly model predicted next-month buying well: AUC 0.87 (5-fold by customer), against 0.70 for the one-feature rule "fewer days since last purchase".
+- In the main model, validation moved from 1.5637 to 1.5651, and the 5-fold CV change was -0.0020 (error down), short of the bar.
 - On the leaderboard, a rebuild on a stronger base went from 1.66352 to 1.66489. That did not improve and is within noise.
 
 ![The signal is real, but the leaderboard did not improve](visuals/monthly_snapshot_vs_leaderboard.png)
